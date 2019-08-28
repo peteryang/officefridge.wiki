@@ -1,0 +1,21 @@
+<pre><code>
+function zscore(totalWindow, windowSize, currentValue) {
+	var totalValueWindow = context.get(totalWindow) || []
+	sum = totalValueWindow.reduce((a,b) => a + b, 0);
+	n = totalValueWindow.length;
+	mean = sum / n;
+	sd = Math.sqrt(totalValueWindow.map(x=>Math.pow(mean-x,2)).reduce((a,b)=>a+b,0));
+	
+	if (sd === 0 || totalValueWindow.length <= windowSize) {
+		zscore = 0;
+	} else {
+		zscore = (currentValue - mean) / (sd);
+	}
+	
+	if (totalValueWindow.length > windowSize) {
+		windowSize.shift();
+	}
+	context.set(totalWindow, totalValueWindow)	
+	return zscore;
+}
+</code></pre>
